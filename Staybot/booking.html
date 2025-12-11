@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StayBot – Book a Room</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>📝 Book Your Room</h1>
+</header>
+
+<section class="container">
+  <form id="bookingForm">
+    <label>Your Name</label>
+    <input type="text" required>
+
+    <label>Phone</label>
+    <input type="text" required>
+
+    <label>Email</label>
+    <input type="email" required>
+
+    <label>Select Room Type</label>
+    <select required>
+      <option value="Single Room">Single Room</option>
+      <option value="Deluxe Room">Deluxe Room</option>
+      <option value="Suite Room">Suite Room</option>
+    </select>
+
+    <label>Check-in Date</label>
+    <input type="date" required>
+
+    <label>Check-out Date</label>
+    <input type="date" required>
+
+    <button type="submit">Submit Booking</button>
+  </form>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>

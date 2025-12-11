@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StayBot - Online Room Booking</title>
+<style>
+  body {font-family:'Poppins',sans-serif;background:#f4f8fc;margin:0;padding:0;}
+  header {background:#3498db;color:white;padding:20px;text-align:center;}
+  nav {background:white;padding:10px;text-align:center;box-shadow:0 2px 5px rgba(0,0,0,0.2);}
+  nav a {margin:0 15px;font-weight:bold;text-decoration:none;color:#3498db;}
+  .container {width:90%;margin:auto;padding:20px;}
+  .filters {margin-bottom:20px;}
+  .room-card {background:white;border-radius:12px;box-shadow:0 3px 10px rgba(0,0,0,0.2);margin-bottom:20px;padding:15px;display:flex;align-items:center;}
+  .room-card img {width:150px;height:120px;border-radius:10px;object-fit:cover;margin-right:15px;}
+  button {background:#3498db;color:white;border:none;padding:8px 14px;border-radius:6px;cursor:pointer;}
+  button:hover {background:#217dbb;}
+  .wishlist-btn {background:#e74c3c;}
+  .wishlist-btn:hover {background:#c0392b;}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🏨 StayBot - Online Room Booking</h1>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="booking.html">Booking Form</a>
+  <a href="wishlist.html">Saved Rooms</a>
+  <a href="requests.html">Booking Requests</a>
+</nav>
+
+<div class="container">
+
+  <h2>Available Rooms</h2>
+
+  <div class="filters">
+    <label>Filter by Max Price: </label>
+    <input type="number" id="priceFilter" placeholder="Enter max price ₹">
+    <button onclick="applyFilter()">Apply</button>
+  </div>
+
+  <div id="roomList"></div>
+
+</div>
+
+<script>
+const rooms = [
+  { name:"Deluxe Room", price:2500, img:"https://www.bing.com/th/id/OIP.pT-e0SfSOJYc1E8_81H2pQHaE-?w=241&h=211&c=8&rs=1&qlt=90&o=6&cb=ucfimg1&dpr=1.3&pid=3.1&rm=2&ucfimg=1" },
+  { name:"Suite Room", price:4000, img:"https://www.bing.com/th/id/OIP.hnC9m3mVPTuskjKr0UzLnQHaE8?w=240&h=211&c=8&rs=1&qlt=90&o=6&cb=ucfimg1&dpr=1.3&pid=3.1&rm=2&ucfimg=1" },
+  { name:"Standard Room", price:1500, img:"https://www.bing.com/th/id/OIP.e74cKhVPLkKBfmsVuFBh3gHaE8?w=239&h=211&c=8&rs=1&qlt=90&o=6&cb=ucfimg1&dpr=1.3&pid=3.1&rm=2&ucfimg=1" }
+];
+
+let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+
+function displayRooms(list) {
+  const roomList = document.getElementById("roomList");
+  roomList.innerHTML = "";
+
+  list.forEach((room, i) => {
+    const div = document.createElement("div");
+    div.className = "room-card";
+    div.innerHTML = `
+      <img src="${room.img}" alt="${room.name}">
+      <div>
+        <h3>${room.name}</h3>
+        <p>Price: ₹${room.price}</p>
+        <button onclick="bookRoom('${room.name}', ${room.price})">Book Now</button>
+        <button class="wishlist-btn" onclick="addToWishlist(${i})">❤ Save</button>
+      </div>
+    `;
+    roomList.appendChild(div);
+  });
+}
+
+function addToWishlist(index) {
+  wishlist.push(rooms[index]);
+  localStorage.setItem("wishlist", JSON.stringify(wishlist));
+  alert("Room saved to wishlist!");
+}
+
+function bookRoom(name, price) {
+  const bookingData = { name, price };
+  localStorage.setItem("selectedRoom", JSON.stringify(bookingData));
+  window.location.href = "booking.html";
+}
+
+function applyFilter() {
+  const maxPrice = document.getElementById("priceFilter").value;
+  if (!maxPrice) return displayRooms(rooms);
+
+  const filtered = rooms.filter(r => r.price <= maxPrice);
+  displayRooms(filtered);
+}
+
+displayRooms(rooms);
+</script>
+
+</body>
+</html>
